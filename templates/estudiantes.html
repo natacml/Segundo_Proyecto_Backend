@@ -1,0 +1,136 @@
+<!--
+=============================================================================
+ARCHIVO: templates/estudiantes.html
+DESCRIPCIÓN: Módulo CRUD de Estudiantes con formulario, tabla y barra completa.
+=============================================================================
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Registros - TechSolutions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; }
+        
+        /* Barra de navegación superior */
+        header { background-color: #1e2530; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: 2px; }
+        nav { display: flex; align-items: center; gap: 12px; }
+        nav a { color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+        nav a.active, nav a:hover { background-color: #ff5722; color: #ffffff; }
+        
+        .nav-btn-admin { background-color: #4338ca; }
+        .nav-btn-admin:hover { background-color: #3730a3; }
+        .nav-btn-logout { background-color: #ef4444; }
+        .nav-btn-logout:hover { background-color: #dc2626; }
+        
+        .container { width: 95%; max-width: 1200px; margin: 30px auto; }
+        .banner { background-color: #ff5722; color: white; text-align: center; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        
+        .grid-layout { display: grid; grid-template-columns: 320px 1fr; gap: 25px; }
+        .card { background-color: #ffffff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h3 { margin-bottom: 20px; color: #1e2530; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #555; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; outline: none; }
+        .form-group input:focus { border-color: #ff5722; }
+        
+        .btn-submit { width: 100%; background-color: #ff5722; color: white; border: none; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background-color: #e64a19; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+        th { background-color: #1e2530; color: #ffffff; font-weight: 600; }
+        tr:hover { background-color: #f9fafb; }
+        .badge { background-color: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+
+        .btn-action { display: inline-block; padding: 6px 12px; font-size: 12px; font-weight: bold; text-decoration: none; border-radius: 4px; transition: 0.2s; }
+        .btn-edit { background-color: #0284c7; color: white; margin-right: 5px; }
+        .btn-edit:hover { background-color: #0369a1; }
+        .btn-delete { background-color: #ef4444; color: white; }
+        .btn-delete:hover { background-color: #dc2626; }
+    </style>
+</head>
+<body>
+    <!-- BARRA DE NAVEGACIÓN COMPLETA -->
+    <header>
+        <div class="logo">TECH SOLUTIONS</div>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/estudiantes/" class="active">Gestión Registros</a>
+            <a href="/servicios/">Servicios</a>
+            <a href="/contacto/">Contacto</a>
+            <a href="/admin/" target="_blank" class="nav-btn-admin">Panel Django Admin</a>
+            <a href="/logout/" class="nav-btn-logout">Cerrar Sesión ({{ user.username }})</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="banner">Panel de Gestión y Persistencia de Estudiantes</div>
+        
+        <div class="grid-layout">
+            <!-- Formulario de Registro -->
+            <div class="card">
+                <h3>Nuevo Registro</h3>
+                <form method="POST" action="/estudiantes/">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Estudiante #</label>
+                        <input type="number" name="numero_estudiante" placeholder="Ej: 102" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre del Titular</label>
+                        <input type="text" name="nombre_titular" placeholder="Ej: Sr. Rodriguez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Salón</label>
+                        <input type="number" name="salon" placeholder="Ej: 101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Clase #</label>
+                        <input type="text" name="clase" placeholder="Ej: Backend" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Guardar Registro</button>
+                </form>
+            </div>
+
+            <!-- Tabla de Registros -->
+            <div class="card">
+                <h3>Registros en Base de Datos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudiante #</th>
+                            <th>Titular</th>
+                            <th>Salón</th>
+                            <th>Clase</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in estudiantes %}
+                        <tr>
+                            <td><span class="badge">{{ item.numero_estudiante }}</span></td>
+                            <td>{{ item.nombre_titular }}</td>
+                            <td>{{ item.salon }}</td>
+                            <td>{{ item.clase }}</td>
+                            <td>
+                                <a href="/estudiantes/editar/{{ item.id }}/" class="btn-action btn-edit">Editar</a>
+                                <a href="/estudiantes/eliminar/{{ item.id }}/" class="btn-action btn-delete" onclick="return confirm('¿Seguro que deseas eliminar este registro?');">Borrar</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #888; padding: 20px;">No hay registros cargados aún.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

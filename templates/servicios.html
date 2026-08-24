@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios - TechSolutions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        nav { background-color: #1e2530; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+        .logo { color: #ffffff; font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+        .menu a { color: #ffffff; text-decoration: none; margin-left: 20px; font-weight: 500; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+        .menu a.active, .menu a:hover { background-color: #ff5722; }
+        .banner { background-color: #ff5722; color: white; text-align: center; padding: 14px; font-weight: bold; font-size: 16px; margin: 30px auto; width: 85%; border-radius: 4px; }
+        .content { width: 85%; margin: 0 auto; color: #444; line-height: 1.8; }
+        .card { background: #f8f9fa; border: 1px solid #ddd; padding: 20px; border-radius: 6px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">TECH SOLUTIONS</div>
+        <div class="menu">
+            <a href="/">Inicio</a>
+            <a href="/servicios/" class="active">Servicios</a>
+            <a href="/contacto/">Contacto</a>
+        </div>
+    </nav>
+    <div class="banner">Nuestros Servicios Backend y API</div>
+    <div class="content">
+        <div class="card">
+            <h3>Endpoints RESTful</h3>
+            <p>Servicios de consulta y registro estructurados en JSON mediante Django REST Framework.</p>
+        </div>
+        <div class="card">
+            <h3>Persistencia y Normalización</h3>
+            <p>Modelado relacional optimizado para la integridad de bases de datos.</p>
+        </div>
+    </div>
+</body>
+</html>
