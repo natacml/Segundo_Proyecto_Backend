@@ -105,27 +105,35 @@ def dashboard(request):
     ensure_seed_data()
     refugios = Refugio.objects.all()
     if request.method == 'POST':
-        datos = {
-            'nombre': request.POST.get('nombre', '').strip(),
-            'tipo': request.POST.get('tipo', Mascota.Tipo.OTRO),
-            'edad': request.POST.get('edad') or 0,
-            'tamano': request.POST.get('tamano', '').strip() or 'Mediano',
-            'descripcion': request.POST.get('descripcion', '').strip(),
-            'historial_medico': request.POST.get('historial_medico', '').strip(),
-            'imagen_url': request.POST.get('imagen_url', '').strip(),
-            'refugio': request.POST.get('refugio') or get_default_refugio().id,
-            'salud_vacunado': request.POST.get('salud_vacunado') == 'on',
-            'salud_esterilizado': request.POST.get('salud_esterilizado') == 'on',
-            'sociable_ninos': request.POST.get('sociable_ninos') == 'on',
-            'sociable_animales': request.POST.get('sociable_animales') == 'on',
-        }
-        serializer = MascotaSerializer(data=datos)
-        if serializer.is_valid():
-            serializer.save()
-            messages.success(request, 'Mascota publicada correctamente.')
-        else:
-            messages.error(request, 'Revisa los datos de la mascota e intentalo de nuevo.')
-        return redirect('dashboard')
+        # Extrae cada campo del formulario tradicional antes de persistirlo.
+        nombre = request.POST.get('nombre', '').strip() or 'Mascota sin nombre'
+        tipo = request.POST.get('tipo', Mascota.Tipo.OTRO)
+        edad = request.POST.get('edad') or 0
+        tamano = request.POST.get('tamano', '').strip() or 'Mediano'
+        descripcion = request.POST.get('descripcion', '').strip()
+        historial_medico = request.POST.get('historial_medico', '').strip()
+        imagen_url = request.POST.get('imagen_url', '').strip()
+        refugio_id = request.POST.get('refugio')
+        refugio = Refugio.objects.filter(id=refugio_id).first() if refugio_id else get_default_refugio()
+        if refugio is None:
+            refugio = get_default_refugio()
+        # Crea explicitamente el registro para que quede almacenado en SQLite.
+        Mascota.objects.create(
+            nombre=nombre,
+            tipo=tipo,
+            edad=edad,
+            tamano=tamano,
+            descripcion=descripcion,
+            historial_medico=historial_medico,
+            imagen_url=imagen_url,
+            refugio=refugio,
+            salud_vacunado=request.POST.get('salud_vacunado') == 'on',
+            salud_esterilizado=request.POST.get('salud_esterilizado') == 'on',
+            sociable_ninos=request.POST.get('sociable_ninos') == 'on',
+            sociable_animales=request.POST.get('sociable_animales') == 'on',
+        )
+        messages.success(request, 'Mascota publicada correctamente.')
+        return redirect('catalogo')
     return render(request, 'dashboard.html', {'refugios': refugios})
 
 

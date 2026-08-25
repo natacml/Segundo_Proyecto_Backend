@@ -3,7 +3,7 @@
 /* Reinicio para evitar tamaños inesperados en los componentes. */
 * { box-sizing: border-box; margin: 0; }
 /* Base mobile-first del documento. */
-body { background: var(--cream); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
+body { background: var(--cream); color: #000000 !important; font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
 /* Enlaces sin subrayado para respetar la jerarquia visual. */
 a { color: inherit; text-decoration: none; }
 /* Cabecera flexible que se adapta a pantallas estrechas. */
@@ -25,11 +25,11 @@ a { color: inherit; text-decoration: none; }
 /* Estado hover del boton primario. */
 .button:hover { background: #c9573e; }
 /* Contenedor de contenido con espaciado vertical estable. */
-.section { margin: auto; max-width: 1180px; padding: 64px 28px; }
+.section, main, .pet-info, .modal-content { color: #111111 !important; margin: auto; max-width: 1180px; padding: 64px 28px; }
 /* Titulos de seccion con escala responsive. */
 .section h1, .section h2 { font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1; }
 /* Texto introductorio de lectura comoda. */
-.section-intro { color: var(--muted); margin-top: 16px; max-width: 620px; }
+.section-intro, .pet-info p, .pet-info .pet-meta, .pet-card .pet-meta { color: #111111 !important; margin-top: 16px; max-width: 620px; }
 /* Cuadricula de tarjetas que comienza en una columna en movil. */
 .pet-grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 28px; }
 /* Tarjeta individual con sombra suave y elevacion al interactuar. */
@@ -69,9 +69,13 @@ a { color: inherit; text-decoration: none; }
 /* Formulario con una columna para priorizar el uso movil. */
 .adoption-form, .dashboard-form { display: grid; gap: 14px; margin-top: 22px; }
 /* Etiquetas de formularios accesibles y legibles. */
-label { color: var(--muted); font: .8rem Arial, sans-serif; }
+label { color: #111111 !important; font: .8rem Arial, sans-serif; }
 /* Campos de entrada con borde inferior limpio. */
-input, select, textarea { background: transparent; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font: 1rem Georgia, serif; margin-top: 6px; padding: 11px; width: 100%; }
+input, select, textarea { background: #ffffff; border: 1px solid var(--line); border-radius: 3px; color: #111111 !important; font: 1rem Georgia, serif; margin-top: 6px; padding: 11px; width: 100%; }
+/* Mantiene tambien visible el texto introducido en el dashboard. */
+input::placeholder, textarea::placeholder { color: #444444; opacity: 1; }
+/* Fuerza el contraste de las opciones nativas del selector. */
+select option { background: #ffffff; color: #111111; }
 /* Area de texto con altura minima. */
 textarea { min-height: 100px; resize: vertical; }
 /* Espaciado para mensajes Django. */
