@@ -70,5 +70,34 @@ function configurarSolicitud() {
     });
 }
 
+/* Publica una mascota en formato JSON y vuelve al catalogo al recibir 201. */
+function configurarPublicacion() {
+    const formulario = document.querySelector('[data-async-publish]');
+    if (!formulario) return;
+    formulario.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        const formularioData = new FormData(formulario);
+        const datos = Object.fromEntries(formularioData);
+        delete datos.csrfmiddlewaretoken;
+        datos.salud_vacunado = formularioData.has('salud_vacunado');
+        datos.salud_esterilizado = formularioData.has('salud_esterilizado');
+        datos.sociable_ninos = formularioData.has('sociable_ninos');
+        datos.sociable_animales = formularioData.has('sociable_animales');
+        if (!datos.refugio) delete datos.refugio;
+        try {
+            const respuesta = await fetch('/api/mascotas/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': obtenerCookie('csrftoken') },
+                body: JSON.stringify(datos),
+            });
+            if (respuesta.status !== 201) throw new Error('No se pudo publicar la mascota.');
+            mostrarToast('Mascota publicada correctamente.');
+            window.setTimeout(() => { window.location.href = '/catalogo/'; }, 500);
+        } catch (error) {
+            mostrarToast(error.message, true);
+        }
+    });
+}
+
 /* Inicializa todas las interacciones cuando el documento ya esta disponible. */
-document.addEventListener('DOMContentLoaded', () => { configurarFiltros(); configurarModal(); configurarSolicitud(); });
+document.addEventListener('DOMContentLoaded', () => { configurarFiltros(); configurarModal(); configurarSolicitud(); configurarPublicacion(); });

@@ -12,6 +12,31 @@ from .models import Mascota, Refugio, SolicitudAdopcion
 from .serializer import MascotaSerializer, RefugioSerializer, SolicitudAdopcionSerializer
 
 
+# Obtiene el refugio predeterminado y lo crea si la base esta vacia.
+def get_default_refugio():
+    refugio = Refugio.objects.order_by('id').first()
+    if refugio is None:
+        refugio = Refugio.objects.create(
+            nombre='Refugio Principal',
+            direccion='Direccion pendiente de actualizar',
+            telefono='0000000000',
+            email='contacto@refugioprincipal.local',
+        )
+    return refugio
+
+
+# Inserta datos de demostracion solo cuando el catalogo todavia esta vacio.
+def ensure_seed_data():
+    refugio = get_default_refugio()
+    if Mascota.objects.exists():
+        return
+    Mascota.objects.bulk_create([
+        Mascota(nombre='Luna', tipo=Mascota.Tipo.PERRO, edad=2, tamano='Mediano', descripcion='Cariñosa, activa y lista para compartir paseos.', salud_vacunado=True, salud_esterilizado=True, sociable_ninos=True, refugio=refugio),
+        Mascota(nombre='Milo', tipo=Mascota.Tipo.GATO, edad=1, tamano='Pequeno', descripcion='Un gato tranquilo que disfruta los espacios seguros.', salud_vacunado=True, sociable_animales=True, refugio=refugio),
+        Mascota(nombre='Bruno', tipo=Mascota.Tipo.PERRO, edad=8, tamano='Grande', descripcion='Noble y tranquilo, busca una familia con tiempo.', salud_vacunado=True, salud_esterilizado=True, refugio=refugio),
+    ])
+
+
 # Define filtros de negocio para el catalogo de mascotas.
 class MascotaFilter(filters.FilterSet):
     edad_grupo = filters.CharFilter(method='filtrar_edad')
@@ -50,6 +75,11 @@ class MascotaViewSet(viewsets.ModelViewSet):
     filterset_class = MascotaFilter
     search_fields = ('nombre', 'descripcion', 'refugio__nombre')
 
+    # Completa el refugio automaticamente cuando el JSON no lo incluye.
+    def perform_create(self, serializer):
+        refugio = serializer.validated_data.get('refugio') or get_default_refugio()
+        serializer.save(refugio=refugio)
+
 
 # ViewSet CRUD para solicitudes de adopcion.
 class SolicitudAdopcionViewSet(viewsets.ModelViewSet):
@@ -65,29 +95,36 @@ class SolicitudAdopcionViewSet(viewsets.ModelViewSet):
 
 # Muestra la portada con las mascotas actualmente disponibles.
 def inicio(request):
+    ensure_seed_data()
     mascotas = Mascota.objects.filter(estado=Mascota.Estado.DISPONIBLE).select_related('refugio')
     return render(request, 'inicio.html', {'mascotas': mascotas})
 
 
 # Permite que un refugio publique una mascota desde el dashboard.
 def dashboard(request):
+    ensure_seed_data()
     refugios = Refugio.objects.all()
     if request.method == 'POST':
-        Mascota.objects.create(
-            nombre=request.POST.get('nombre', '').strip(),
-            tipo=request.POST.get('tipo', ''),
-            edad=request.POST.get('edad', 0),
-            tamano=request.POST.get('tamano', '').strip(),
-            descripcion=request.POST.get('descripcion', '').strip(),
-            historial_medico=request.POST.get('historial_medico', '').strip(),
-            imagen_url=request.POST.get('imagen_url', '').strip(),
-            refugio_id=request.POST.get('refugio'),
-            salud_vacunado=request.POST.get('salud_vacunado') == 'on',
-            salud_esterilizado=request.POST.get('salud_esterilizado') == 'on',
-            sociable_ninos=request.POST.get('sociable_ninos') == 'on',
-            sociable_animales=request.POST.get('sociable_animales') == 'on',
-        )
-        messages.success(request, 'Mascota publicada correctamente.')
+        datos = {
+            'nombre': request.POST.get('nombre', '').strip(),
+            'tipo': request.POST.get('tipo', Mascota.Tipo.OTRO),
+            'edad': request.POST.get('edad') or 0,
+            'tamano': request.POST.get('tamano', '').strip() or 'Mediano',
+            'descripcion': request.POST.get('descripcion', '').strip(),
+            'historial_medico': request.POST.get('historial_medico', '').strip(),
+            'imagen_url': request.POST.get('imagen_url', '').strip(),
+            'refugio': request.POST.get('refugio') or get_default_refugio().id,
+            'salud_vacunado': request.POST.get('salud_vacunado') == 'on',
+            'salud_esterilizado': request.POST.get('salud_esterilizado') == 'on',
+            'sociable_ninos': request.POST.get('sociable_ninos') == 'on',
+            'sociable_animales': request.POST.get('sociable_animales') == 'on',
+        }
+        serializer = MascotaSerializer(data=datos)
+        if serializer.is_valid():
+            serializer.save()
+            messages.success(request, 'Mascota publicada correctamente.')
+        else:
+            messages.error(request, 'Revisa los datos de la mascota e intentalo de nuevo.')
         return redirect('dashboard')
     return render(request, 'dashboard.html', {'refugios': refugios})
 
@@ -105,6 +142,7 @@ def guia(request):
 
 # Muestra el catalogo completo con filtro opcional por tipo.
 def catalogo(request):
+    ensure_seed_data()
     mascotas = Mascota.objects.select_related('refugio').all()
     tipo = request.GET.get('tipo')
     if tipo in Mascota.Tipo.values:

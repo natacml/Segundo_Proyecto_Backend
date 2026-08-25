@@ -26,19 +26,19 @@ class Mascota(models.Model):
         EN_PROCESO = 'En Proceso', 'En Proceso'
         ADOPTADO = 'Adoptado', 'Adoptado'
 
-    nombre = models.CharField(max_length=100)
-    tipo = models.CharField(max_length=20, choices=Tipo.choices)
-    edad = models.PositiveIntegerField(help_text='Edad aproximada en anos.')
-    tamano = models.CharField(max_length=30)
+    nombre = models.CharField(max_length=100, default='Mascota sin nombre')
+    tipo = models.CharField(max_length=20, choices=Tipo.choices, default=Tipo.OTRO)
+    edad = models.PositiveIntegerField(default=0, help_text='Edad aproximada en anos.')
+    tamano = models.CharField(max_length=30, default='Mediano')
     estado = models.CharField(max_length=20, choices=Estado.choices, default=Estado.DISPONIBLE)
-    descripcion = models.TextField(blank=True)
+    descripcion = models.TextField(default='', blank=True)
     historial_medico = models.TextField(blank=True)
     salud_vacunado = models.BooleanField(default=False)
     salud_esterilizado = models.BooleanField(default=False)
     sociable_ninos = models.BooleanField(default=False)
     sociable_animales = models.BooleanField(default=False)
-    imagen_url = models.URLField(blank=True)
-    refugio = models.ForeignKey(Refugio, on_delete=models.PROTECT, related_name='mascotas')
+    imagen_url = models.URLField(default='', blank=True)
+    refugio = models.ForeignKey(Refugio, on_delete=models.SET_NULL, null=True, blank=True, related_name='mascotas')
 
     def __str__(self):
         return self.nombre
