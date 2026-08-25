@@ -1,0 +1,86 @@
+/* Variables de color para mantener una identidad visual consistente. */
+:root { --ink: #20302b; --muted: #61716a; --cream: #fffaf0; --coral: #e76f51; --sage: #dce9dc; --line: #dce3dc; --white: #fff; --shadow: 0 12px 30px rgba(32, 48, 43, .10); }
+/* Reinicio para evitar tamaños inesperados en los componentes. */
+* { box-sizing: border-box; margin: 0; }
+/* Base mobile-first del documento. */
+body { background: var(--cream); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
+/* Enlaces sin subrayado para respetar la jerarquia visual. */
+a { color: inherit; text-decoration: none; }
+/* Cabecera flexible que se adapta a pantallas estrechas. */
+.site-header { align-items: center; display: flex; justify-content: space-between; margin: auto; max-width: 1180px; padding: 24px 28px; }
+/* Marca principal del refugio digital. */
+.brand { font-size: 1.45rem; font-weight: bold; letter-spacing: .04em; }
+/* Acento cromatico de la marca. */
+.brand span, .eyebrow { color: var(--coral); }
+/* Navegacion con envoltura para evitar desbordamientos. */
+.site-nav { align-items: center; display: flex; flex-wrap: wrap; gap: 18px; font: .9rem Arial, sans-serif; }
+/* Realce de enlaces al pasar el cursor o estar activos. */
+.site-nav a:hover, .site-nav a.active { color: var(--coral); }
+/* Acciones secundarias con borde discreto. */
+.nav-login { border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; }
+/* Etiqueta editorial para orientar cada seccion. */
+.eyebrow { font: bold .78rem Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+/* Boton primario reutilizable en el portal. */
+.button { background: var(--coral); border: 0; border-radius: 3px; color: white; cursor: pointer; display: inline-block; font: bold .9rem Arial, sans-serif; padding: 14px 20px; }
+/* Estado hover del boton primario. */
+.button:hover { background: #c9573e; }
+/* Contenedor de contenido con espaciado vertical estable. */
+.section { margin: auto; max-width: 1180px; padding: 64px 28px; }
+/* Titulos de seccion con escala responsive. */
+.section h1, .section h2 { font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1; }
+/* Texto introductorio de lectura comoda. */
+.section-intro { color: var(--muted); margin-top: 16px; max-width: 620px; }
+/* Cuadricula de tarjetas que comienza en una columna en movil. */
+.pet-grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 28px; }
+/* Tarjeta individual con sombra suave y elevacion al interactuar. */
+.pet-card { background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+/* Efecto hover que hace visible la interactividad. */
+.pet-card:hover { box-shadow: 0 18px 38px rgba(32, 48, 43, .16); transform: translateY(-4px); }
+/* Area de imagen con color de respaldo. */
+.pet-image { align-items: center; background: #f1dfcc; display: flex; height: 190px; justify-content: center; overflow: hidden; }
+/* Imagen remota recortada sin deformacion. */
+.pet-image img { height: 100%; object-fit: cover; width: 100%; }
+/* Icono alternativo cuando no hay imagen. */
+.pet-placeholder { font-size: 4.6rem; }
+/* Contenido textual de las tarjetas. */
+.pet-info { padding: 16px; }
+/* Nombre destacado de la mascota. */
+.pet-info h3 { font-size: 1.35rem; }
+/* Metadatos compactos para escaneo rapido. */
+.pet-meta { color: var(--muted); font: .82rem Arial, sans-serif; margin-top: 4px; }
+/* Insignias para estados, salud y compatibilidad. */
+.badge { border-radius: 20px; display: inline-block; font: bold .72rem Arial, sans-serif; margin: 10px 4px 0 0; padding: 5px 9px; }
+/* Color de insignia positiva. */
+.badge-good { background: #d9eedc; color: #356744; }
+/* Color de insignia informativa. */
+.badge-info { background: #dcebf1; color: #245f73; }
+/* Mensajes toast que aparecen sobre el contenido. */
+.toast { background: var(--ink); border-left: 4px solid var(--coral); bottom: 24px; color: white; padding: 14px 18px; position: fixed; right: 20px; transform: translateY(130px); transition: transform .25s ease; z-index: 20; }
+/* Estado visible del toast. */
+.toast.visible { transform: translateY(0); }
+/* Fondo del modal de adopcion. */
+.modal { align-items: center; background: rgba(32, 48, 43, .68); display: none; inset: 0; justify-content: center; padding: 20px; position: fixed; z-index: 10; }
+/* Estado abierto del modal. */
+.modal.open { display: flex; }
+/* Panel del formulario modal. */
+.modal-content { background: var(--cream); max-height: 90vh; max-width: 560px; overflow: auto; padding: 28px; position: relative; width: 100%; }
+/* Boton de cierre simbolico del modal. */
+.modal-close { background: none; border: 0; cursor: pointer; font-size: 1.5rem; position: absolute; right: 18px; top: 12px; }
+/* Formulario con una columna para priorizar el uso movil. */
+.adoption-form, .dashboard-form { display: grid; gap: 14px; margin-top: 22px; }
+/* Etiquetas de formularios accesibles y legibles. */
+label { color: var(--muted); font: .8rem Arial, sans-serif; }
+/* Campos de entrada con borde inferior limpio. */
+input, select, textarea { background: transparent; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font: 1rem Georgia, serif; margin-top: 6px; padding: 11px; width: 100%; }
+/* Area de texto con altura minima. */
+textarea { min-height: 100px; resize: vertical; }
+/* Espaciado para mensajes Django. */
+.messages { margin: auto; max-width: 1180px; padding: 0 28px; }
+/* Caja visual de confirmacion o error. */
+.message { background: var(--sage); border-left: 4px solid var(--coral); margin-top: 12px; padding: 12px 16px; }
+/* Pie de pagina compartido. */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font: .85rem Arial, sans-serif; margin: auto; max-width: 1180px; padding: 25px 28px; }
+/* Ajuste tablet para usar dos columnas. */
+@media (min-width: 600px) { .pet-grid { grid-template-columns: repeat(2, 1fr); } }
+/* Ajuste desktop para aprovechar el ancho disponible. */
+@media (min-width: 900px) { .pet-grid { grid-template-columns: repeat(3, 1fr); } .adoption-form { grid-template-columns: 1fr 1fr; } .field-wide { grid-column: 1 / -1; } }

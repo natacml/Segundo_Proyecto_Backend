@@ -1,0 +1,9 @@
+<!-- Tarjetas reutilizables para mostrar mascotas sin venta, solo adopcion. -->
+<div class="pet-grid">
+    {% for mascota in mascotas %}
+    <article class="pet-card" data-pet-card data-tipo="{{ mascota.tipo }}" data-edad="{% if mascota.edad <= 1 %}Cachorro{% elif mascota.edad <= 7 %}Adulto{% else %}Senior{% endif %}" data-tamano="{{ mascota.tamano }}" data-ubicacion="{{ mascota.refugio.nombre|lower }} {{ mascota.refugio.direccion|lower }}">
+        <div class="pet-image">{% if mascota.imagen_url %}<img src="{{ mascota.imagen_url }}" alt="{{ mascota.nombre }}">{% else %}<span class="pet-placeholder" aria-hidden="true">{% if mascota.tipo == 'Gato' %}🐈{% elif mascota.tipo == 'Perro' %}🐕{% else %}🐾{% endif %}</span>{% endif %}</div>
+        <div class="pet-info"><h3><a href="{% url 'detalle_mascota' mascota.id %}">{{ mascota.nombre }}</a></h3><div class="pet-meta">{{ mascota.tipo }} · {{ mascota.edad }} años · {{ mascota.tamano }}</div><div class="pet-health">{% if mascota.salud_vacunado %}<span class="badge badge-good">Vacunado</span>{% endif %}{% if mascota.salud_esterilizado %}<span class="badge badge-good">Esterilizado</span>{% endif %}{% if mascota.sociable_ninos %}<span class="badge badge-info">Niños</span>{% endif %}{% if mascota.sociable_animales %}<span class="badge badge-info">Animales</span>{% endif %}</div><button class="button" data-open-adoption="{{ mascota.id }}" type="button">Solicitar adopcion</button></div>
+    </article>
+    {% empty %}<p class="empty-state">Aún no hay mascotas publicadas. Vuelve pronto.</p>{% endfor %}
+</div>

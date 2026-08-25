@@ -15,31 +15,26 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import include, path
 from api.views import (
-    vista_inicio, vista_servicios, vista_contacto,
-    vista_login, vista_logout, gestion_estudiantes,
-    eliminar_estudiante, editar_estudiante
+    catalogo, contacto, dashboard, detalle_mascota, guia, inicio, quienes_somos, solicitar_adopcion,
+    vista_login, vista_logout,
 )
 
 urlpatterns = [
     # Vistas Principales
-    path('', vista_inicio, name='inicio'),
-    path('servicios/', vista_servicios, name='servicios'),
-    path('contacto/', vista_contacto, name='contacto'),
+    path('', inicio, name='inicio'),
+    path('catalogo/', catalogo, name='catalogo'),
+    path('mascotas/<int:mascota_id>/', detalle_mascota, name='detalle_mascota'),
+    path('dashboard/', dashboard, name='dashboard'),
+    path('quienes-somos/', quienes_somos, name='quienes_somos'),
+    path('guia/', guia, name='guia'),
+    path('contacto/', contacto, name='contacto'),
+    path('solicitudes/crear/', solicitar_adopcion, name='solicitar_adopcion'),
 
     # Autenticación
     path('login/', vista_login, name='login'),
     path('logout/', vista_logout, name='logout'),
-
-    # Módulo de Estudiantes
-    path('estudiantes/', gestion_estudiantes, name='gestion_estudiantes'),
-    path('estudiantes/eliminar/<int:id>/', eliminar_estudiante, name='eliminar_estudiante'),
-    path('estudiantes/editar/<int:id>/', editar_estudiante, name='editar_estudiante'),
-
-    # Alias directos para editar y eliminar (evita el 404)
-    path('eliminar/<int:id>/', eliminar_estudiante),
-    path('editar/<int:id>/', editar_estudiante),
 
     # Backend / DRF
     path('admin/', admin.site.urls),

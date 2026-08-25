@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Mascotas{% endblock %}
+{% block content %}
+<!-- Catalogo completo con filtros enviados como parametros GET. -->
+<main class="section"><div class="eyebrow">Adopcion responsable</div><h1>Conoce a quienes esperan un hogar.</h1><p class="section-intro">Cada mascota merece tiempo, cuidados y una familia comprometida. Aquí no vendemos animales: facilitamos encuentros.</p>
+    <!-- Filtros instantaneos controlados por static/js/script.js. -->
+    <div style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-top:28px;">
+        <label>Tipo<select data-filter-control name="tipo_filtro"><option value="">Todos</option><option value="Perro">Perros</option><option value="Gato">Gatos</option><option value="Otro">Otros</option></select></label>
+        <label>Edad<select data-filter-control name="edad_filtro"><option value="">Todas</option><option value="Cachorro">Cachorro</option><option value="Adulto">Adulto</option><option value="Senior">Senior</option></select></label>
+        <label>Tamano<select data-filter-control name="tamano_filtro"><option value="">Todos</option><option value="Pequeño">Pequeño</option><option value="Mediano">Mediano</option><option value="Grande">Grande</option></select></label>
+        <label>Ubicacion<input data-filter-control name="ubicacion_filtro" type="search" placeholder="Refugio o ciudad"></label>
+    </div>
+    {% include 'partials/mascotas_grid.html' with mascotas=mascotas %}
+</main>
+{% endblock %}

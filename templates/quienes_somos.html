@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Quienes somos{% endblock %}
+{% block content %}
+<!-- Presentacion de la mision y de los refugios aliados. -->
+<main class="section"><div class="eyebrow">Nuestra mision</div><h1>Conectamos cuidados con hogares.</h1><p class="section-intro">Somos un portal que acompaña a refugios y familias durante el proceso de adopcion. Promovemos decisiones informadas, seguimiento y bienestar animal por encima de cualquier transaccion.</p>
+    <h2 style="margin-top:56px;">Refugios aliados</h2><div class="pet-grid">{% for refugio in refugios %}<article class="pet-card"><div class="pet-info"><h3>{{ refugio.nombre }}</h3><p class="pet-meta">{{ refugio.direccion }}<br>{{ refugio.telefono }} · {{ refugio.email }}</p></div></article>{% empty %}<p class="empty-state">Pronto anunciaremos nuestros refugios aliados.</p>{% endfor %}</div>
+</main>
+{% endblock %}

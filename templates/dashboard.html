@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Panel de refugios{% endblock %}
+{% block content %}
+<!-- Panel para publicar mascotas y mantener actualizada su ficha. -->
+<main class="section"><div class="eyebrow">Panel de refugios</div><h1>Publicar una mascota.</h1><p class="section-intro">Completa la ficha con informacion honesta para ayudar a cada familia a tomar una decision responsable.</p>
+<form class="dashboard-form" method="post">{% csrf_token %}<div style="display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+<label>Nombre<input name="nombre" required type="text"></label><label>Tipo<select name="tipo" required><option value="Perro">Perro</option><option value="Gato">Gato</option><option value="Otro">Otro</option></select></label><label>Edad en años<input min="0" name="edad" required type="number"></label><label>Tamaño<input name="tamano" required type="text" placeholder="Pequeño, Mediano o Grande"></label></div>
+<label>Refugio<select name="refugio" required>{% for refugio in refugios %}<option value="{{ refugio.id }}">{{ refugio.nombre }}</option>{% empty %}<option value="">Crea primero un refugio desde /admin/</option>{% endfor %}</select></label>
+<label>URL de foto<input name="imagen_url" type="url" placeholder="https://..."></label><label>Descripcion<textarea name="descripcion" required></textarea></label><label>Historial medico<textarea name="historial_medico" placeholder="Vacunas, tratamientos y observaciones"></textarea></label>
+<div style="display:flex; flex-wrap:wrap; gap:16px;"><label><input name="salud_vacunado" type="checkbox"> Vacunado</label><label><input name="salud_esterilizado" type="checkbox"> Esterilizado</label><label><input name="sociable_ninos" type="checkbox"> Sociable con niños</label><label><input name="sociable_animales" type="checkbox"> Sociable con otros animales</label></div>
+<button class="button" type="submit">Publicar mascota</button></form></main>
+{% endblock %}
